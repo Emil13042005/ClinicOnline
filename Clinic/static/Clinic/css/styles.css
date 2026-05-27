@@ -1,0 +1,580 @@
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --secondary: #10b981;
+    --accent: #f59e0b;
+    --danger: #ef4444;
+    --dark: #1e293b;
+    --gray: #64748b;
+    --light: #f8fafc;
+    --white: #ffffff;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    --radius: 12px;
+}
+
+/* ----- БАЗОВЫЕ СТИЛИ ----- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    min-height: 100vh;
+    color: var(--dark);
+}
+
+/* ----- ТИПОГРАФИКА ----- */
+h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+}
+
+h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 1rem;
+}
+
+/* ----- ССЫЛКИ ----- */
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+a:hover {
+    color: var(--primary-dark);
+    text-decoration: none;
+}
+
+/* ----- ШАПКА САЙТА (HEADER) ----- */
+.header {
+    background: var(--white);
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo::before {
+    content: "🏥";
+    font-size: 1.8rem;
+    background: none;
+    -webkit-background-clip: unset;
+    color: var(--primary);
+}
+
+/* ----- ГЛАВНОЕ МЕНЮ ----- */
+ul.mainmenu {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    height: 70px;
+    margin: 0;
+    padding: 0 2rem;
+    background: var(--white);
+}
+
+ul.mainmenu li {
+    margin: 0;
+}
+
+ul.mainmenu li a {
+    color: var(--gray);
+    font-weight: 500;
+    padding: 8px 0;
+    position: relative;
+}
+
+ul.mainmenu li a:hover {
+    color: var(--primary);
+}
+
+ul.mainmenu li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: width 0.3s ease;
+}
+
+ul.mainmenu li a:hover::after {
+    width: 100%;
+}
+
+ul.mainmenu li.logo {
+    margin-right: auto;
+    padding: 0;
+}
+
+ul.mainmenu li.last {
+    margin-left: auto;
+}
+
+/* ----- КНОПКА ЗАПИСИ (акцент) ----- */
+.btn-appointment {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: var(--white) !important;
+    padding: 10px 24px !important;
+    border-radius: 40px;
+    font-weight: 600;
+}
+
+.btn-appointment:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-appointment::after {
+    display: none !important;
+}
+
+/* ----- КАРТОЧКИ ВРАЧЕЙ (современные карточки) ----- */
+.doctors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.doctor-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: var(--shadow-sm);
+}
+
+.doctor-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: transparent;
+}
+
+.doctor-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+}
+
+.doctor-specialization {
+    display: inline-block;
+    background: #e0e7ff;
+    color: var(--primary);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+.doctor-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    margin-top: 1rem;
+}
+
+.status-available {
+    color: var(--secondary);
+}
+
+.status-unavailable {
+    color: var(--danger);
+}
+
+/* ----- СПИСКИ (общие) ----- */
+ul.list-articles {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+ul.list-articles li {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: all 0.2s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+ul.list-articles li:hover {
+    box-shadow: var(--shadow-md);
+}
+
+/* ----- БОКОВАЯ ПАНЕЛЬ (категории) ----- */
+.left-chapters {
+    background: var(--white);
+    border-radius: var(--radius);
+    margin: 1rem;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.left-chapters ul {
+    list-style: none;
+}
+
+.left-chapters ul li {
+    margin-bottom: 0.75rem;
+}
+
+.left-chapters ul li a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--gray);
+    transition: all 0.2s;
+}
+
+.left-chapters ul li a:hover {
+    background: #e0e7ff;
+    color: var(--primary);
+}
+
+.left-chapters ul li.selected {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    border-radius: 8px;
+}
+
+.left-chapters ul li.selected a {
+    color: var(--white);
+}
+
+/* ----- КНОПКА "ЧИТАТЬ ПОСТ" / "ЗАПИСАТЬСЯ" ----- */
+p.link-read-post {
+    text-align: right;
+    margin-top: 1rem;
+}
+
+p.link-read-post a {
+    display: inline-block;
+    padding: 10px 24px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: var(--white);
+    border-radius: 40px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+p.link-read-post a:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* ----- СТАТЬИ/НОВОСТИ (панель информации) ----- */
+div.article-panel {
+    background: #f1f5f9;
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--gray);
+}
+
+/* ----- ФИЛЬТРЫ И ТЕГИ ----- */
+ul.tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+}
+
+ul.tags-list li a {
+    display: inline-block;
+    padding: 6px 14px;
+    background: #f1f5f9;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: var(--gray);
+    transition: all 0.2s;
+    border: none;
+}
+
+ul.tags-list li a:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+/* ----- ХЛЕБНЫЕ КРОШКИ ----- */
+ul.breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+}
+
+ul.breadcrumbs li a {
+    color: var(--gray);
+}
+
+ul.breadcrumbs li a:hover {
+    color: var(--primary);
+}
+
+ul.breadcrumbs li:not(:last-child)::after {
+    content: "/";
+    margin-left: 0.5rem;
+    color: var(--gray);
+}
+
+ul.breadcrumbs li.last a {
+    color: var(--primary);
+    font-weight: 500;
+}
+
+/* ----- ФОРМЫ (современные) ----- */
+.form-input {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.2s;
+    background: var(--white);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--dark);
+}
+
+.form-button {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: var(--white);
+    border: none;
+    padding: 12px 28px;
+    border-radius: 40px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.form-button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.form-error ul {
+    list-style: none;
+    padding: 0;
+    color: var(--danger);
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+}
+
+/* ----- ПАГИНАЦИЯ ----- */
+ul.control {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    list-style: none;
+    margin: 2rem 0;
+}
+
+ul.control li a {
+    display: inline-block;
+    padding: 8px 16px;
+    background: var(--white);
+    border-radius: 8px;
+    color: var(--primary);
+    font-weight: 500;
+}
+
+ul.control li a:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+/* ----- ПОДВАЛ ----- */
+#footer {
+    background: var(--dark);
+    color: #94a3b8;
+    padding: 2rem;
+    text-align: center;
+    margin-top: 3rem;
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
+#footer a {
+    color: #94a3b8;
+}
+
+#footer a:hover {
+    color: var(--white);
+}
+
+/* ----- ОСНОВНОЙ КОНТЕЙНЕР ----- */
+.content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* ----- ТАБЛИЦЫ (для расписания) ----- */
+.table-page {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.table-page th,
+.table-page td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.table-page th {
+    background: #f8fafc;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+/* ----- АНИМАЦИИ ----- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.doctor-card,
+ul.list-articles li {
+    animation: fadeIn 0.4s ease forwards;
+}
+
+/* ----- АДАПТИВНОСТЬ (МОБИЛЬНЫЕ УСТРОЙСТВА) ----- */
+@media (max-width: 768px) {
+    ul.mainmenu {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    ul.mainmenu li.logo {
+        width: 100%;
+        justify-content: center;
+    }
+
+    ul.mainmenu li.last {
+        margin-left: 0;
+    }
+
+    .doctors-grid {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    h2 {
+        font-size: 1.4rem;
+    }
+
+    .content {
+        padding: 1rem;
+    }
+
+    .left-chapters {
+        margin: 0 0 1rem 0;
+    }
+}
+
+/* ----- УТИЛИТЫ ----- */
+.clear {
+    clear: both;
+}
+
+.highlight {
+    background: #f1f5f9;
+    padding: 1rem;
+    border-radius: var(--radius);
+    overflow-x: auto;
+}
+
+.quote {
+    background: #f1f5f9;
+    padding: 1.5rem;
+    border-left: 4px solid var(--primary);
+    border-radius: var(--radius);
+    font-style: italic;
+    margin: 1rem 0;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+}
+
+img.img-article-left {
+    float: left;
+    margin-right: 1rem;
+    margin-bottom: 1rem;
+    max-width: 250px;
+}

@@ -1,0 +1,28 @@
+#header, .module caption {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+div.breadcrumbs {
+    background: #f8f9fa;
+    color: #495057;
+    border-bottom: 1px solid #e9ecef;
+    font-size: 0.9rem;
+    padding: 12px 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.module h2, .module caption, .inline-group h2 {
+    background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+    color: #ffffff;
+    border-radius: 8px 8px 0 0;
+    padding: 14px 20px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    box-shadow: 0 2px 6px rgba(42, 82, 152, 0.3);
+}

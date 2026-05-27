@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Часто задаваемые вопросы - Клиника{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>Помощник клиники</h1>
+    <p>Задайте ваш вопрос — нейросеть ответит на основе базы знаний.</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Спросить</button>
+    </form>
+
+    {% if answer %}
+        <div class="mt-4 p-3 bg-light rounded">
+            <h4>Ответ:</h4>
+            <p>{{ answer|linebreaks }}</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
